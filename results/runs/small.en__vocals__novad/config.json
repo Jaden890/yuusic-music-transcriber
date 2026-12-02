@@ -1,0 +1,6 @@
+{
+  "model": "small.en",
+  "separate": true,
+  "vad": false,
+  "prompt": null
+}

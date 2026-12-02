@@ -1,0 +1,58 @@
+settings,song,genre,wer,substitutions,deletions,insertions,ref_words
+large-v3-turbo__vocals__novad,air-is-ay - Future Me Feat. Gxbriel,Rap,0.4567,75,9,127,462
+large-v3-turbo__vocals__novad,Anthony Rubery - Devil,Rap,0.1385,47,6,11,462
+large-v3-turbo__vocals__novad,Anthony Rubery - Jagerbomb,Rap,0.1622,42,34,8,518
+large-v3-turbo__vocals__novad,C-Magni - Medusa,Rap,0.4200,63,101,25,450
+large-v3-turbo__vocals__novad,C-Magni - Shakespear In Love,Rap,0.2629,127,40,16,696
+large-v3-turbo__vocals__novad,Elephant Funeral - I Think From Now On,Rap,0.3702,120,25,79,605
+large-v3-turbo__vocals__novad,Elephant Funeral - Kissing Scars,Rap,0.1361,19,7,29,404
+large-v3-turbo__vocals__novad,Kellee Maize - Runnin,Rap,0.2443,59,6,21,352
+large-v3-turbo__vocals__novad,M.U.S.I.C.A. - Music Uniting Soulmates in Covid-19 Aftermath - Chicken on fire - A fucking zoo(m),Rap,0.6527,68,6,97,262
+large-v3-turbo__vocals__novad,MaC Asylum - Know It Poet,Rap,0.8254,52,12,215,338
+large-v3-turbo__vocals__novad,MaC Asylum - Myself & I Tonight,Rap,0.1601,57,18,26,631
+large-v3-turbo__vocals__novad,PureKnowledge - T.O.Y.L,Rap,0.7048,118,102,119,481
+large-v3-turbo__vocals__novad,PureKnowledge - Unpickd,Rap,0.4717,79,11,135,477
+large-v3-turbo__vocals__novad,Sure V - Who Am I (Prod. By Space Dragon),Rap,0.1787,49,4,88,789
+large-v3-turbo__vocals__novad,Tab - Divine Spark,Rap,0.3351,118,16,54,561
+large-v3-turbo__vocals__novad,Tab - SitCalm(feat.JadeGritty),Rap,0.2840,147,50,35,817
+large-v3-turbo__vocals__novad,Tom Orlando - Warm Nights,Rap,0.1215,17,5,8,247
+large-v3-turbo__vocals__novad,TRACK KING - PHASES,Rap,0.0514,12,3,2,331
+large-v3-turbo__vocals__novad,¡IT’S ALESSANDRO! - Carry Me,Rap,0.1453,6,2,18,179
+large-v3__vocals__novad,air-is-ay - Future Me Feat. Gxbriel,Rap,0.8550,91,4,300,462
+large-v3__vocals__novad,Anthony Rubery - Devil,Rap,0.1580,60,8,5,462
+large-v3__vocals__novad,Anthony Rubery - Jagerbomb,Rap,0.2336,36,78,7,518
+large-v3__vocals__novad,C-Magni - Medusa,Rap,0.2911,65,49,17,450
+large-v3__vocals__novad,C-Magni - Shakespear In Love,Rap,0.2198,117,23,13,696
+large-v3__vocals__novad,Elephant Funeral - I Think From Now On,Rap,0.3653,112,29,80,605
+large-v3__vocals__novad,Elephant Funeral - Kissing Scars,Rap,0.1312,17,6,30,404
+large-v3__vocals__novad,Kellee Maize - Runnin,Rap,0.3040,64,24,19,352
+large-v3__vocals__novad,M.U.S.I.C.A. - Music Uniting Soulmates in Covid-19 Aftermath - Chicken on fire - A fucking zoo(m),Rap,0.4198,20,7,83,262
+large-v3__vocals__novad,MaC Asylum - Know It Poet,Rap,0.8876,54,51,195,338
+large-v3__vocals__novad,MaC Asylum - Myself & I Tonight,Rap,0.1902,79,20,21,631
+large-v3__vocals__novad,PureKnowledge - T.O.Y.L,Rap,0.5946,121,16,149,481
+large-v3__vocals__novad,PureKnowledge - Unpickd,Rap,0.4654,73,13,136,477
+large-v3__vocals__novad,Sure V - Who Am I (Prod. By Space Dragon),Rap,0.1686,32,4,97,789
+large-v3__vocals__novad,Tab - Divine Spark,Rap,0.3333,114,18,55,561
+large-v3__vocals__novad,Tab - SitCalm(feat.JadeGritty),Rap,0.2595,129,45,38,817
+large-v3__vocals__novad,Tom Orlando - Warm Nights,Rap,0.1781,34,4,6,247
+large-v3__vocals__novad,TRACK KING - PHASES,Rap,0.0665,16,3,3,331
+large-v3__vocals__novad,¡IT’S ALESSANDRO! - Carry Me,Rap,0.1341,5,1,18,179
+medium.en__vocals__novad,air-is-ay - Future Me Feat. Gxbriel,Rap,0.8420,80,38,271,462
+medium.en__vocals__novad,Anthony Rubery - Devil,Rap,0.1818,65,13,6,462
+medium.en__vocals__novad,Anthony Rubery - Jagerbomb,Rap,0.1795,51,36,6,518
+medium.en__vocals__novad,C-Magni - Medusa,Rap,0.4422,50,141,8,450
+medium.en__vocals__novad,C-Magni - Shakespear In Love,Rap,0.4555,135,166,16,696
+medium.en__vocals__novad,Elephant Funeral - I Think From Now On,Rap,0.4612,148,40,91,605
+medium.en__vocals__novad,Elephant Funeral - Kissing Scars,Rap,0.1460,21,10,28,404
+medium.en__vocals__novad,Kellee Maize - Runnin,Rap,0.3977,84,29,27,352
+medium.en__vocals__novad,M.U.S.I.C.A. - Music Uniting Soulmates in Covid-19 Aftermath - Chicken on fire - A fucking zoo(m),Rap,0.7366,71,13,109,262
+medium.en__vocals__novad,MaC Asylum - Know It Poet,Rap,0.8195,62,14,201,338
+medium.en__vocals__novad,MaC Asylum - Myself & I Tonight,Rap,0.1902,75,18,27,631
+medium.en__vocals__novad,PureKnowledge - T.O.Y.L,Rap,0.6279,146,17,139,481
+medium.en__vocals__novad,PureKnowledge - Unpickd,Rap,0.4864,81,7,144,477
+medium.en__vocals__novad,Sure V - Who Am I (Prod. By Space Dragon),Rap,0.2129,66,14,88,789
+medium.en__vocals__novad,Tab - Divine Spark,Rap,0.4777,135,121,12,561
+medium.en__vocals__novad,Tab - SitCalm(feat.JadeGritty),Rap,0.3868,164,115,37,817
+medium.en__vocals__novad,Tom Orlando - Warm Nights,Rap,0.2024,36,6,8,247
+medium.en__vocals__novad,TRACK KING - PHASES,Rap,0.0483,11,2,3,331
+medium.en__vocals__novad,¡IT’S ALESSANDRO! - Carry Me,Rap,0.1564,5,1,22,179

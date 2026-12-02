@@ -1,0 +1,6 @@
+{
+  "model": "distil-large-v3",
+  "separate": true,
+  "vad": false,
+  "prompt": null
+}

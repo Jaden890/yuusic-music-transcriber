@@ -1,0 +1,6 @@
+{
+  "model": "large-v3-turbo",
+  "separate": false,
+  "vad": true,
+  "prompt": null
+}

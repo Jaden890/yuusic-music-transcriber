@@ -1,0 +1,9 @@
+{
+  "model": "large-v3-turbo",
+  "separate": true,
+  "vad": false,
+  "wer": 0.232,
+  "seconds_per_3min_song": 66,
+  "test_songs": 20,
+  "chosen_at": "2026-12-02T04:11"
+}

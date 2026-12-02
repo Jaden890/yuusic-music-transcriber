@@ -1,0 +1,9 @@
+# CPU builds of PyTorch (smaller download; no GPU needed)
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0
+torchaudio==2.11.1
+faster-whisper==1.2.1
+av==15.1.0  # newer PyAV versions break faster-whisper's audio loading
+demucs==4.1.0
+jiwer==4.0.0
+soundfile==0.14.0
