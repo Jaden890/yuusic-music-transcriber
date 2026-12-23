@@ -24,29 +24,62 @@ from pathlib import Path
 from lyrics_transcriber import testset
 from lyrics_transcriber.keep_awake import keep_awake
 from lyrics_transcriber.pipeline import DEFAULT_MODEL, DEFAULT_SEPARATE, DEFAULT_VAD, transcribe_song
-from lyrics_transcriber.separate import cached_vocals_path, get_vocals
+from lyrics_transcriber.separate import DEMUCS_MODEL, cached_vocals_path, get_vocals
 from lyrics_transcriber.text import Score, score
 
 RESULTS = Path(__file__).resolve().parent / "results"
 RUNS = RESULTS / "runs"
-LEADERBOARD_TITLES = {"jamendo": "JamendoLyrics (English)", "mine": "your own songs (data/my_songs)"}
+LEADERBOARD_TITLES = {
+    "jamendo": "JamendoLyrics (English)",
+    "nightcore": "JamendoLyrics made nightcore (25% faster, higher pitch)",
+    "longintro": "JamendoLyrics with a 45-second instrumental intro added in front",
+    "mine": "your own songs (data/my_songs)",
+    "hard": "hard songs (data/hard_songs)",
+}
+
+
+def separation(cfg: dict) -> str:
+    """Leaderboard text for the vocal separation column."""
+    sep = cfg.get("separator", DEMUCS_MODEL)
+    if not cfg["separate"]:
+        return "no"
+    return "yes" if sep == DEMUCS_MODEL else f"yes ({sep})"
 
 
 def config_name(cfg: dict) -> str:
-    parts = [cfg["model"].replace("/", "--"), "vocals" if cfg["separate"] else "mix", "vad" if cfg["vad"] else "novad"]
+    sep = cfg.get("separator", DEMUCS_MODEL)
+    vocals = "vocals" if sep == DEMUCS_MODEL else f"vocals-{sep}"
+    parts = [cfg["model"].replace("/", "--"), vocals if cfg["separate"] else "mix", "vad" if cfg["vad"] else "novad"]
     if cfg["prompt"]:
         parts.append("prompt-" + hashlib.sha1(cfg["prompt"].encode()).hexdigest()[:6])
+    if cfg.get("hotwords"):
+        parts.append("hotwords-" + cfg["hotwords"])
+    if cfg.get("words"):
+        parts.append("words")  # also saved Whisper's word timings
     return "__".join(parts)
 
 
-def separate_all(songs: list[testset.Song]) -> None:
-    todo = [s for s in songs if not cached_vocals_path(s.audio).exists()]
+def song_hotwords(cfg: dict, song: testset.Song) -> str | None:
+    """'title' gives Whisper the song's artist and title as hotwords."""
+    if cfg.get("hotwords") == "title":
+        return f"{song.artist} {song.title}".strip() or None
+    return None
+
+
+def save_segments(path: Path, segments) -> None:
+    data = [{"start": s.start, "end": s.end, "text": s.text,
+             "words": [[w.text, w.start, w.end] for w in s.words]} for s in segments]
+    path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+
+
+def separate_all(songs: list[testset.Song], separator: str = DEMUCS_MODEL) -> None:
+    todo = [s for s in songs if not cached_vocals_path(s.audio, separator).exists()]
     if not todo:
         return
-    print(f"Separating vocals for {len(todo)} songs (saved, so this only happens once) ...")
+    print(f"Separating vocals with {separator} for {len(todo)} songs (saved, so this only happens once) ...")
     for i, song in enumerate(todo, 1):
         t = time.perf_counter()
-        get_vocals(song.audio)
+        get_vocals(song.audio, separator)
         print(f"  [{i}/{len(todo)}] {song.name}: {time.perf_counter() - t:.0f}s")
 
 
@@ -62,8 +95,12 @@ def run_config(cfg: dict, songs: list[testset.Song], redo: bool) -> None:
         if hyp_file.exists() and meta_file.exists() and not redo:
             print(f"  [{i}/{len(songs)}] {song.name}: already done")
             continue
-        r = transcribe_song(song.audio, cfg["model"], cfg["separate"], cfg["vad"], cfg["prompt"])
+        r = transcribe_song(song.audio, cfg["model"], cfg["separate"], cfg["vad"], cfg["prompt"],
+                            word_timestamps=cfg.get("words", False), hotwords=song_hotwords(cfg, song),
+                            separator=cfg.get("separator", DEMUCS_MODEL))
         hyp_file.write_text(r.text, encoding="utf-8")
+        if cfg.get("words"):
+            save_segments(run_dir / f"{song.name}.segments.json", r.segments)
         meta_file.write_text(
             json.dumps({"audio_seconds": r.audio_seconds, "asr_seconds": r.asr_seconds}), encoding="utf-8"
         )
@@ -117,11 +154,12 @@ def build_leaderboard(songs: list[testset.Song], source: str) -> str:
           f"Word error rate (WER) on {len(songs)} test songs. Lower is better. "
           "Time is transcription time for a 3-minute song on this computer (vocal separation adds about 2 minutes "
           "the first time a song is processed).", "",
-          "| # | Model | Vocal separation | VAD | Prompt | WER | Wrong / missing / extra words | Time per 3-min song | Songs |",
+          "| # | Model | Vocal separation | VAD | Prompt / hotwords | WER | Wrong / missing / extra words | Time per 3-min song | Songs |",
           "|---|---|---|---|---|---|---|---|---|"]
     for i, (_, total, _, cfg, done, _, t) in enumerate(rows, 1):
-        md.append(f"| {i} | {cfg['model']} | {'yes' if cfg['separate'] else 'no'} | {'yes' if cfg['vad'] else 'no'} | "
-                  f"{'yes' if cfg['prompt'] else 'no'} | **{total.wer:.1%}** | "
+        md.append(f"| {i} | {cfg['model']} | {separation(cfg)} | {'yes' if cfg['vad'] else 'no'} | "
+                  f"{'prompt' if cfg['prompt'] else 'hotwords: ' + cfg['hotwords'] if cfg.get('hotwords') else 'no'}"
+                  f"{' (+word times)' if cfg.get('words') else ''} | **{total.wer:.1%}** | "
                   f"{total.substitutions} / {total.deletions} / {total.insertions} | {t:.0f}s | {done}/{len(songs)} |")
     md += ["", "## WER by genre", "",
            "Most genres only have 1-3 songs, so treat these as hints, not conclusions.", "",
@@ -157,7 +195,11 @@ def main():
     parser.add_argument("--separate", nargs="+", choices=["on", "off"], default=["on" if DEFAULT_SEPARATE else "off"])
     parser.add_argument("--vad", nargs="+", choices=["on", "off"], default=["on" if DEFAULT_VAD else "off"])
     parser.add_argument("--prompt", help="hint text passed to Whisper for every song")
-    parser.add_argument("--sources", nargs="+", choices=["jamendo", "mine"], default=["jamendo", "mine"])
+    parser.add_argument("--hotwords", choices=["title"], help="'title': give Whisper each song's artist and title")
+    parser.add_argument("--separator", default=DEMUCS_MODEL, choices=["htdemucs", "htdemucs_ft"],
+                        help="vocal separation model (htdemucs_ft: cleaner, ~4x slower)")
+    parser.add_argument("--words", action="store_true", help="also save word timings (for timing_benchmark.py)")
+    parser.add_argument("--sources", nargs="+", choices=testset.SOURCES, default=["jamendo", "mine"])
     parser.add_argument("--limit", type=int, help="only use the first N songs (for quick tests)")
     parser.add_argument("--redo", action="store_true", help="re-transcribe songs that are already done")
     args = parser.parse_args()
@@ -170,11 +212,13 @@ def main():
     print(f"{len(songs)} test songs")
 
     configs = [
-        {"model": m, "separate": s == "on", "vad": v == "on", "prompt": args.prompt}
+        {"model": m, "separate": s == "on", "vad": v == "on", "prompt": args.prompt,
+         "hotwords": args.hotwords, "words": args.words}
+        | ({"separator": args.separator} if args.separator != DEMUCS_MODEL else {})
         for m, s, v in itertools.product(args.models, args.separate, args.vad)
     ]
     if any(c["separate"] for c in configs):
-        separate_all(songs)
+        separate_all(songs, args.separator)
     for cfg in configs:
         run_config(cfg, songs, args.redo)
 

@@ -1,14 +1,15 @@
 # Your own test songs
 
-Put songs here to test the transcriber on the genres you care about (rap, mumble rap,
+Put songs here to test the transcriber's accuracy on the genres you care about (rap,
 experimental, ...). One folder per genre; the folder name becomes the genre in the results.
+For songs with line timings (to test timing too), use `data/hard_songs/` instead.
 
 ```
 data/my_songs/
   Rap/
     Song Name.mp3
     Song Name.txt      <- the correct lyrics, same name as the audio file
-  Mumble Rap/
+  Experimental/
     Another Song.mp3
     Another Song.txt
 ```

@@ -1,0 +1,12 @@
+# For computers with an Nvidia GPU (see GPU_GUIDE.md). Use instead of requirements.txt.
+# CUDA 12.8 builds of PyTorch: they support RTX 50-series cards, and they ship the CUDA 12
+# libraries that Whisper's GPU engine (CTranslate2) also needs. torchaudio 2.11.0 is the
+# last version with GPU builds, so torch is pinned to match it.
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.11.0+cu128
+torchaudio==2.11.0+cu128
+faster-whisper==1.2.1
+av==15.1.0  # newer PyAV versions break faster-whisper's audio loading
+demucs==4.1.0
+jiwer==4.0.0
+soundfile==0.14.0

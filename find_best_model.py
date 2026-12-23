@@ -75,7 +75,10 @@ def main():
         "test_songs": len(songs),
         "chosen_at": datetime.now().isoformat(timespec="minutes"),
     }
-    (RESULTS / "best_settings.json").write_text(json.dumps(settings, indent=2), encoding="utf-8")
+    # Keep settings chosen by other benchmarks (e.g. the timing steps from timing_benchmark.py).
+    path = RESULTS / "best_settings.json"
+    old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    path.write_text(json.dumps(old | settings, indent=2) + "\n", encoding="utf-8")
     print("\n" + build_leaderboards(SOURCES))
     print(f"\nWinner: {best['model']} (WER {wer:.1%}, {seconds:.0f}s per 3-min song). "
           f"Saved to results/best_settings.json. Finished {datetime.now():%H:%M}.")

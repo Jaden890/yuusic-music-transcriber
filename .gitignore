@@ -6,3 +6,5 @@ logs/
 data/jamendolyrics/
 data/my_songs/**/*
 !data/my_songs/README.md
+data/hard_songs/**/*
+!data/hard_songs/README.md

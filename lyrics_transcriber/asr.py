@@ -11,6 +11,7 @@ from pathlib import Path
 # hide the long warning about it.
 os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
 
+from .device import WHISPER_COMPUTE_TYPE, WHISPER_DEVICE  # noqa: E402  (first: sets up GPU libraries)
 from faster_whisper import WhisperModel  # noqa: E402
 
 
@@ -34,9 +35,10 @@ _models: dict[str, WhisperModel] = {}
 
 def load_model(name: str) -> WhisperModel:
     if name not in _models:
-        # int8 = smaller, faster weights with almost no accuracy loss on CPU.
+        # On a CPU, int8 = smaller, faster weights with almost no accuracy loss.
         threads = max(1, (os.cpu_count() or 2) // 2)
-        _models[name] = WhisperModel(name, device="cpu", compute_type="int8", cpu_threads=threads)
+        _models[name] = WhisperModel(name, device=WHISPER_DEVICE, compute_type=WHISPER_COMPUTE_TYPE,
+                                     cpu_threads=threads)
     return _models[name]
 
 
@@ -46,6 +48,7 @@ def transcribe(
     vad: bool = True,
     prompt: str | None = None,
     word_timestamps: bool = False,
+    hotwords: str | None = None,
 ) -> tuple[list[Segment], float]:
     """Transcribe `audio_path`. Returns the segments and the audio length in seconds."""
     model = load_model(model_name)
@@ -60,6 +63,9 @@ def transcribe(
         # Feeding previous text back in makes Whisper prone to repeating itself on music.
         condition_on_previous_text=False,
         initial_prompt=prompt,
+        # Hotwords: words to listen out for (e.g. the artist and song title), passed to
+        # Whisper the same way as the prompt but kept in front of every 30 s window.
+        hotwords=hotwords,
         word_timestamps=word_timestamps,
     )
     result = [
